@@ -29,18 +29,30 @@ export class ProviderService {
   }
 
   static async createMeal(providerId: string, data: MealInput) {
+    const { name, price, category, description, image } = data;
     return prisma.meal.create({
       data: {
-        ...data,
         providerId,
+        name,
+        price,
+        categoryId: category ?? null,
+        description: description ?? null,
+        image: image ?? null,
       },
     });
   }
 
   static async updateMeal(id: string, data: Partial<MealInput>) {
+    const { name, price, description, category, image } = data;
     return prisma.meal.update({
       where: { id },
-      data,
+      data: {
+        ...(name && { name }),
+        ...(price && { price }),
+        ...(description && { description }),
+        ...(category && { categoryId: category }),
+        ...(image && { image }),
+      },
     });
   }
 

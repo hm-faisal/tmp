@@ -31,7 +31,7 @@ export class UserController {
 
   static async getById(req: Request, res: Response) {
     try {
-      const user = await UserService.findById(req.params.id);
+      const user = await UserService.findById(req.params.id!);
       if (!user) return res.status(404).json({ message: "User not found" });
       res.status(200).json(toPublic(user));
     } catch {
@@ -41,7 +41,7 @@ export class UserController {
 
   static async me(req: Request, res: Response) {
     try {
-      const user = await UserService.findById(req.user.id);
+      const user = await UserService.findById(req.user!.id);
       if (!user) return res.status(404).json({ message: "User not found" });
       res.status(200).json(toPublic(user));
     } catch {
@@ -57,7 +57,7 @@ export class UserController {
         avatarUrl,
         image,
       }))(req.body);
-      const updated = await UserService.updateProfile(req.user.id, data);
+      const updated = await UserService.updateProfile(req.user!.id, data);
       res.status(200).json(toPublic(updated));
     } catch {
       res.status(500).json({ message: "Failed to update profile" });
@@ -68,7 +68,7 @@ export class UserController {
     try {
       const { name, description, address, phone } = req.body;
       if (!name) return res.status(400).json({ message: "name is required" });
-      const profile = await UserService.createProviderProfile(req.user.id, {
+      const profile = await UserService.createProviderProfile(req.user!.id, {
         name,
         description,
         address,

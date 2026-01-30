@@ -12,6 +12,7 @@ import userRoutes from "./modules/user/user.route.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 import { requireAuth } from "./middlewares/auth.middleware.js";
+import morgan from "morgan";
 
 // Load environment variables
 dotenv.config();
@@ -32,6 +33,7 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(morgan("combined"));
 
 // User routes (User Module) Public + protected user routes
 app.use("/api/users", userRoutes);

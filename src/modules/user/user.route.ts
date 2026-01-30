@@ -4,23 +4,14 @@ import { UserController } from "./user.controller.js";
 import { validateUpdateUser } from "./user.validation.js";
 
 const router = express.Router();
+router.use(requireAuth);
 
-// Public routes (we can later move them under requireAuth)
+router.get("/me", UserController.me);
+
 router.get("/", UserController.list);
 router.get("/:id", UserController.getById);
 
-// Protected routes (Better Auth required)
-router.get("/me", requireAuth, UserController.me);
-router.put(
-  "/me",
-  requireAuth,
-  validateUpdateUser,
-  UserController.updateProfile,
-);
-router.post(
-  "/me/provider-profile",
-  requireAuth,
-  UserController.createProviderProfile,
-);
+router.put("/me", validateUpdateUser, UserController.updateProfile);
+router.post("/me/provider-profile", UserController.createProviderProfile);
 
 export default router;

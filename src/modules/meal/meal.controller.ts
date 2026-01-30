@@ -36,7 +36,7 @@ export class MealController {
 
   static async getById(req: Request, res: Response) {
     try {
-      const meal = await MealService.getMealById(req.params.id);
+      const meal = await MealService.getMealById(req.params.id!);
       if (!meal) return res.status(404).json({ message: "Meal not found" });
       res.status(200).json(toPublic(meal));
     } catch (err) {
